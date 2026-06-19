@@ -1,6 +1,6 @@
 # Ecom SOLID — PHP
 
-Exercice 1 : gestion de commandes e-commerce (refactoring SOLID).
+Refactoring de l'exercice 1 (e-commerce) avec **SRP** et **OCP**.
 
 ## Lancer
 
@@ -8,7 +8,19 @@ Exercice 1 : gestion de commandes e-commerce (refactoring SOLID).
 php index.php
 ```
 
-## Branches
+## Structure
 
-- `main` — monolithe `OrderManager` (Module 0)
-- `feat-srp-ocp` — refactoring SRP + OCP
+```
+src/Ecom/
+├── Entity/Product.php
+└── Services/
+    ├── OrderManager.php
+    ├── InventoryManager.php      (SRP)
+    ├── InvoiceGenerator.php        (SRP)
+    ├── NotificationService.php     (SRP)
+    └── Discount/
+        ├── IDiscountStrategy.php   (OCP)
+        ├── VipDiscountStrategy.php
+        ├── BlackFridayDiscountStrategy.php
+        └── StudentDiscountStrategy.php
+```

@@ -3,35 +3,32 @@
 namespace Ecom\Services;
 
 use Ecom\Entity\Product;
+use Ecom\Services\Discount\IDiscountStrategy;
 
 class OrderManager
 {
-    public function processOrder(Product $product, int $quantity, string $discountType, string $userEmail): void
-    {
-        if ($product->stock < $quantity) {
-            throw new \Exception("Stock insuffisant pour {$product->name}");
-        }
+    public function __construct(
+        private InventoryManager $inventoryManager,
+        private InvoiceGenerator $invoiceGenerator,
+        private NotificationService $notificationService
+    ) {}
 
-        $total = $product->price * $quantity;
-        if ($discountType === 'VIP') {
-            $total = $total * 0.80;
-        } elseif ($discountType === 'BLACK_FRIDAY') {
-            $total = $total * 0.50;
-        }
+    public function processOrder(
+        Product $product,
+        int $quantity,
+        IDiscountStrategy $discountStrategy,
+        string $userEmail
+    ): void {
+        $this->inventoryManager->checkStock($product, $quantity);
 
-        $product->stock -= $quantity;
+        $subtotal = $product->price * $quantity;
+        $total = $discountStrategy->applyDiscount($subtotal);
 
-        $this->generatePdfInvoice($userEmail, $total);
-        $this->sendEmail($userEmail, "Votre commande de {$total}€ est confirmée.");
-    }
-
-    private function generatePdfInvoice(string $email, float $total): void
-    {
-        echo "Génération de la facture PDF pour {$email} d'un montant de {$total}€\n";
-    }
-
-    private function sendEmail(string $email, string $message): void
-    {
-        echo "Email envoyé à {$email} : {$message}\n";
+        $this->inventoryManager->deductStock($product, $quantity);
+        $this->invoiceGenerator->generatePdfInvoice($userEmail, $total);
+        $this->notificationService->sendEmail(
+            $userEmail,
+            "Votre commande de {$total}€ est confirmée."
+        );
     }
 }
