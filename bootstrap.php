@@ -1,8 +1,8 @@
 <?php
 
 spl_autoload_register(function (string $class): void {
-    $prefix = 'Ecom\\';
-    $baseDir = __DIR__ . '/src/Ecom/';
+    $prefix = 'SmartHome\\';
+    $baseDir = __DIR__ . '/src/SmartHome/';
 
     if (!str_starts_with($class, $prefix)) {
         return;

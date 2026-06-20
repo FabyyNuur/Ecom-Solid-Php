@@ -2,35 +2,34 @@
 
 require_once __DIR__ . '/bootstrap.php';
 
-use Ecom\Entity\Product;
-use Ecom\Services\OrderManager;
+use SmartHome\SmartHomeApp;
 
-$orderManager = new OrderManager();
-$product = new Product('Laptop', 999.99, 10);
+$app = new SmartHomeApp();
 $running = true;
 
 while ($running) {
-    echo "Produit : {$product->name} | Prix : {$product->price}€ | Stock : {$product->stock}\n";
-    echo "Que voulez-vous faire ?\n";
-    echo "1- Passer une commande\n";
-    echo "2- Quitter\n";
+    echo "Maison intelligente — Que voulez-vous faire ?\n";
+    echo "1- Allumer une lumière\n";
+    echo "2- Régler le thermostat\n";
+    echo "3- Verrouiller les portes\n";
+    echo "4- Extinction globale\n";
+    echo "5- Quitter\n";
 
     $choix = (int) trim(fgets(STDIN));
 
     if ($choix === 1) {
-        try {
-            echo "Entrez la quantite\n";
-            $quantity = (int) trim(fgets(STDIN));
-            echo "Type de reduction (VIP/BLACK_FRIDAY)\n";
-            $discountType = trim(fgets(STDIN));
-            echo "Entrez l'email du client\n";
-            $userEmail = trim(fgets(STDIN));
-
-            $orderManager->processOrder($product, $quantity, $discountType, $userEmail);
-        } catch (Exception $e) {
-            echo $e->getMessage() . "\n";
-        }
+        echo "Entrez le nom de la pièce\n";
+        $room = trim(fgets(STDIN));
+        $app->turnOnLight($room);
     } elseif ($choix === 2) {
+        echo "Entrez la température souhaitée\n";
+        $temp = (float) trim(fgets(STDIN));
+        $app->setTemperature($temp);
+    } elseif ($choix === 3) {
+        $app->lockDoors();
+    } elseif ($choix === 4) {
+        $app->turnOffAll();
+    } elseif ($choix === 5) {
         $running = false;
     }
 }
