@@ -2,9 +2,23 @@
 
 require_once __DIR__ . '/bootstrap.php';
 
+use SmartHome\Controllers\LightController;
+use SmartHome\Controllers\SecurityController;
+use SmartHome\Controllers\ThermostatController;
+use SmartHome\Devices\LightDevice;
+use SmartHome\Devices\SecurityAlarmDevice;
+use SmartHome\Devices\ThermostatDevice;
 use SmartHome\SmartHomeApp;
 
-$app = new SmartHomeApp();
+$lightController = new LightController();
+$thermostatController = new ThermostatController();
+$securityController = new SecurityController();
+$devices = [
+    new LightDevice(),
+    new ThermostatDevice(),
+    new SecurityAlarmDevice(),
+];
+$app = new SmartHomeApp($lightController, $thermostatController, $securityController, $devices);
 $running = true;
 
 while ($running) {

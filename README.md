@@ -1,6 +1,6 @@
-# Ecom SOLID — PHP
+# Smart Home SOLID — PHP
 
-Exercice 1 : gestion de commandes e-commerce (refactoring SOLID).
+Refactoring de l'exercice 2 (domotique) avec **SRP** et **OCP**.
 
 ## Lancer
 
@@ -8,7 +8,20 @@ Exercice 1 : gestion de commandes e-commerce (refactoring SOLID).
 php index.php
 ```
 
-## Branches
+## Structure
 
-- `main` — monolithe `OrderManager` (Module 0)
-- `feat-srp-ocp` — refactoring SRP + OCP
+```
+src/SmartHome/
+├── SmartHomeApp.php
+├── Controllers/
+│   ├── LightController.php       (SRP)
+│   ├── ThermostatController.php  (SRP)
+│   └── SecurityController.php    (SRP)
+└── Devices/
+    ├── IDevice.php               (OCP)
+    ├── LightDevice.php
+    ├── ThermostatDevice.php
+    └── SecurityAlarmDevice.php
+```
+
+Les principes LSP, ISP et DIP seront abordés dans un module ultérieur.

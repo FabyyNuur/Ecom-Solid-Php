@@ -2,28 +2,41 @@
 
 namespace SmartHome;
 
+use SmartHome\Controllers\LightController;
+use SmartHome\Controllers\SecurityController;
+use SmartHome\Controllers\ThermostatController;
+use SmartHome\Devices\IDevice;
+
 class SmartHomeApp
 {
+    /** @param IDevice[] $devices */
+    public function __construct(
+        private LightController $lightController,
+        private ThermostatController $thermostatController,
+        private SecurityController $securityController,
+        private array $devices
+    ) {}
+
     public function turnOnLight(string $room): void
     {
-        echo "Lumière allumée dans : {$room}\n";
+        $this->lightController->turnOn($room);
     }
 
     public function setTemperature(float $temp): void
     {
-        echo "Thermostat réglé sur {$temp}°C\n";
+        $this->thermostatController->setTemperature($temp);
     }
 
     public function lockDoors(): void
     {
-        echo "Portes verrouillées.\n";
+        $this->securityController->lockDoors();
     }
 
     public function turnOffAll(): void
     {
         echo "Extinction globale...\n";
-        echo "Lumières éteintes.\n";
-        echo "Thermostat en mode éco.\n";
-        echo "Alarme DÉSACTIVÉE (Faille de sécurité !).\n";
+        foreach ($this->devices as $device) {
+            $device->turnOff();
+        }
     }
 }
